@@ -1,4 +1,4 @@
-# Yubi Engineering Campus Challenge
+# Yubi Assignment
 ## Safety-Gated Portfolio Management and Execution System
 
 A deterministic, compliance-first portfolio management system demonstrating how portfolio decisions can be validated, risk-controlled, executed atomically, and independently audited through a layered backend architecture and a React-based monitoring dashboard.
@@ -41,77 +41,91 @@ This project implements a safety-gated portfolio management and execution archit
 
 The project separates decision-making, authorization, execution, financial state management, audit verification, and presentation.
 
-### Backend architecture
+### 2.1 Backend Architecture
 
-             PORTFOLIO MANAGEMENT SYSTEM
-                         |
-                         v
-                Portfolio / Account State
-                         |
-                         v
-                 Decision Layer
-                         |
-                         v
-              Compliance and Risk Gate
-                         |
-                 +-------+-------+
-                 |               |
-              APPROVED        REJECTED
-                 |               |
-                 v               v
-          Execution Layer    No Execution
-                 |
-                 v
-             Ledger Layer
-                 |
-                 v
-        Atomic State Modification
-                 |
-                 v
-           Audit Recording
-                 |
-                 v
-        Audit Chain Verification
+```mermaid
+flowchart TD
+    A[Portfolio and Account State] --> B[Decision Layer]
+    B --> C[Compliance and Risk Gate]
+    C --> D{Validation Result}
 
-### Frontend and backend integration
+    D -->|Approved| E[Execution Layer]
+    D -->|Rejected| F[Reject Without Execution]
 
-             React + TypeScript Frontend
-                         |
-                         v
-                Vite Development Server
-                         |
-                         v
-                  /api Proxy
-                         |
-                         v
-               Python Backend API
-                         |
-                         v
-              Portfolio Simulation
-                         |
-              +----------+----------+
-              |          |          |
-              v          v          v
-           Overview    Clients     Risk
-              |          |          |
-              +----------+----------+
-                         |
-                         v
-                Dashboard Display
+    E --> G[Ledger Layer]
+    G --> H[Atomic State Modification]
+    H --> I[Audit Recording]
 
-### Backend architectural layers
+    F --> J[Rejection Audit]
+    I --> K[Audit Chain Verification]
+    J --> K
+
+    style C fill:#dceafe,stroke:#2563eb,color:#111
+    style D fill:#fef3c7,stroke:#d97706,color:#111
+    style H fill:#dcfce7,stroke:#16a34a,color:#111
+```
+
+### 2.2 Trade Validation and Execution Flow
+
+```mermaid
+flowchart TD
+    A[Proposed Transaction Batch] --> B[Input and Ownership Validation]
+    B --> C[Account Version Validation]
+    C --> D[Instrument Eligibility]
+    D --> E[Trading Rules and Limits]
+    E --> F[Cash and Holdings Validation]
+    F --> G[Post-Trade Portfolio Validation]
+
+    G --> H{All Checks Passed?}
+
+    H -->|No| I[Reject Entire Batch]
+    H -->|Yes| J[Atomic Ledger Execution]
+
+    I --> K[Record Rejection]
+    J --> L[Update Balances and Holdings]
+    L --> M[Record Execution]
+
+    K --> N[Audit Verification]
+    M --> N
+```
+
+### 2.3 Frontend and Backend Integration
+
+```mermaid
+flowchart TD
+    A[React and TypeScript Frontend] --> B[Vite Development Server]
+    B --> C[API Proxy]
+    C --> D[Python Backend API]
+    D --> E[Portfolio Simulation]
+
+    E --> F[Overview API]
+    E --> G[Clients API]
+    E --> H[Portfolios API]
+    E --> I[Risk API]
+    E --> J[Agents API]
+    E --> K[Audit API]
+
+    F --> L[Dashboard]
+    G --> L
+    H --> L
+    I --> L
+    J --> L
+    K --> L
+```
+
+### 2.4 Backend Architectural Layers
 
 | Layer | Responsibility |
-|-------|----------------|
+|---|---|
 | Account and portfolio state | Maintains balances, holdings, mandates, and account versions |
 | Decision layer | Produces proposed portfolio actions |
 | Compliance and risk gate | Validates authorization, eligibility, liquidity, and risk constraints |
 | Execution layer | Enforces the approved execution path |
 | Ledger | Performs validated financial state updates atomically |
 | Audit subsystem | Records events and supports integrity verification |
-| API layer | Exposes read-only simulation data to the frontend |
+| API layer | Exposes simulation data to the frontend |
 
-### Design principles
+### Design Principles
 
 - **Separation of concerns:** Decision generation, authorization, execution, ledger mutation, and audit verification are distinct responsibilities.
 - **Fail-closed authorization:** Unapproved actions cannot proceed.
@@ -124,7 +138,7 @@ The project separates decision-making, authorization, execution, financial state
 
 ## 3. Core Capabilities
 
-### Compliance and authorization
+### 3.1 Compliance and Authorization
 
 The compliance gate validates proposed transactions before execution, including:
 
@@ -142,17 +156,17 @@ The compliance gate validates proposed transactions before execution, including:
 
 Invalid transactions are rejected before they can alter financial state.
 
-### Portfolio lifecycle management
+### 3.2 Portfolio Lifecycle Management
 
 | Operation | Purpose |
-|-----------|---------|
+|---|---|
 | ONBOARD | Initialize an account under the permitted onboarding workflow |
 | DEPLOY | Allocate eligible idle cash |
 | CURE | Address an existing portfolio constraint violation |
 | WITHDRAW | Process withdrawals under liquidity and authorization rules |
 | DERISK | Reduce portfolio risk when required |
 
-### Atomic ledger execution
+### 3.3 Atomic Ledger Execution
 
 The ledger is the authoritative component responsible for financial balance and holding modifications.
 
@@ -164,11 +178,11 @@ Safeguards include:
 - Account-version checks.
 - Protection against stale execution decisions.
 
-### Risk management
+### 3.4 Risk Management
 
 The system supports instrument and allocation limits, liquidity requirements, post-trade validation, risk-reduction workflows, stress-induced violation detection, and controlled recovery.
 
-### Audit integrity
+### 3.5 Audit Integrity
 
 The audit subsystem maintains a hash-linked record structure and supports chain-integrity verification, entry-count and head-hash anchoring, and truncation detection when the corresponding anchor manifest is available.
 
@@ -183,7 +197,7 @@ The audit subsystem maintains a hash-linked record structure and supports chain-
 | TypeScript | Frontend type safety |
 | Vite | Frontend development and production build |
 | CSS | Dashboard styling |
-| Python unittest / pytest | Automated testing |
+| Python unittest / pytest-compatible tests | Automated testing |
 | Thread synchronization | Ledger consistency and atomic updates |
 | JSON / JSONL | Structured reports and audit records |
 | CSV | Account-level and compliance reporting |
@@ -202,7 +216,7 @@ The frontend consumes the backend's read-only API.
 | `/api/clients` | Simulated client information |
 | `/api/portfolios` | Portfolio and allocation information |
 | `/api/risk` | Risk information |
-| `/api/agents` | Agent information |
+| `/api/agents` | Agent registry information |
 | `/api/audit` | Audit information |
 
 The API exposes simulation information for dashboard monitoring. It does not connect to brokerage accounts or execute real-world trades.
@@ -211,7 +225,7 @@ The API exposes simulation information for dashboard monitoring. It does not con
 
 ## 6. Frontend Dashboard
 
-The React dashboard presents the backend simulation results through the following sections:
+The React dashboard presents backend simulation results through the following sections:
 
 | Section | Description |
 |---|---|
@@ -230,11 +244,97 @@ The AI Agents registry and sample Audit Trail events are presentation elements a
 
 ---
 
-## 7. Validation and Testing
+## 7. Repository Structure
+
+```text
+YUBI-PORTFOLIO-SYSTEM/
+│
+├── README.md
+├── .gitignore
+│
+├── backend/
+│   ├── src/
+│   │   └── pms/
+│   ├── tests/
+│   ├── tools/
+│   ├── evidence/
+│   ├── out/
+│   ├── Dockerfile
+│   ├── Makefile
+│   ├── pyproject.toml
+│   └── SUBMISSION.md
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.ts
+│
+└── screenshots/
+    ├── overview.png
+    ├── performance.png
+    ├── agents.png
+    ├── clients.png
+    ├── client-portfolios.png
+    ├── portfolios.png
+    ├── risk&compliance.png
+    └── settings.png
+```
+
+---
+
+## 8. Running the System
+
+The backend and frontend currently run in separate terminals.
+
+### 8.1 Backend Setup and Execution
+
+From PowerShell:
+
+```powershell
+cd "$env:USERPROFILE\Downloads\YUBI-PORTFOLIO-SYSTEM\backend"
+
+$env:PYTHONPATH = "$PWD\src"
+
+python -m pms.api
+```
+
+Backend address:
+
+`http://127.0.0.1:8000`
+
+### 8.2 Frontend Setup and Execution
+
+Open a second PowerShell terminal:
+
+```powershell
+cd "$env:USERPROFILE\Downloads\YUBI-PORTFOLIO-SYSTEM\frontend"
+
+npm install
+
+npm run dev -- --host 127.0.0.1 --port 5174
+```
+
+Open the application:
+
+`http://127.0.0.1:5174/`
+
+### 8.3 Frontend Production Build
+
+From the frontend directory:
+
+```powershell
+npm run build
+```
+
+---
+
+## 9. Validation and Testing
 
 The backend includes automated regression tests, mutation testing, adversarial fuzz testing, audit verification, stress testing, and scalability experiments.
 
-### Automated tests
+### 9.1 Automated Tests
 
 | Metric | Result |
 |---|---:|
@@ -242,7 +342,7 @@ The backend includes automated regression tests, mutation testing, adversarial f
 | Passed | 67 |
 | Failed | 0 |
 
-### Mutation testing
+### 9.2 Mutation Testing
 
 | Metric | Result |
 |---|---:|
@@ -250,7 +350,7 @@ The backend includes automated regression tests, mutation testing, adversarial f
 | Mutants killed | 28 |
 | Surviving mutants | 0 |
 
-### Adversarial fuzz testing
+### 9.3 Adversarial Fuzz Testing
 
 | Metric | Result |
 |---|---:|
@@ -263,11 +363,13 @@ The backend includes automated regression tests, mutation testing, adversarial f
 | Volume budget breaches | 0 |
 | Ledger invariant failures | 0 |
 
+These results demonstrate the tested system's behavior under the generated synthetic and adversarial inputs. They are not a guarantee of correctness for every possible production workload.
+
 ---
 
-## 8. Validation Evidence
+## 10. Validation Evidence
 
-The backend `evidence/` directory contains the generated validation outputs.
+The backend `evidence/` directory contains generated validation outputs.
 
 | Evidence | Purpose |
 |---|---|
@@ -277,24 +379,44 @@ The backend `evidence/` directory contains the generated validation outputs.
 | `audit_verify.txt` | Audit-chain verification result |
 | `mutation_stdout.txt` | Mutation-testing summary |
 | `mutation_report.txt` | Individual mutation results |
-| Performance reports | Runtime, latency, and scalability measurements |
+| `latency_and_scale.json` | Runtime, latency, and scalability measurements |
+| `summary.json` | Consolidated validation summary |
+| `audit_base.manifest.json` | Audit-chain anchor information |
+
+The evidence files provide supporting details for the reported validation results.
 
 ---
 
-## 9. Screenshots
+## 11. Screenshots
 
-The submission should include screenshots demonstrating the working frontend:
+The following screenshots demonstrate the working frontend dashboard. All screenshots are stored in the repository's `screenshots/` directory.
 
-1. Overview dashboard.
-2. Performance dashboard.
-3. Risk & Compliance dashboard.
-4. AI Agents dashboard.
+### Overview Dashboard
 
-(screenshots are in separate folder)
+![Overview Dashboard](screenshots/overview.png)
+
+### Performance Dashboard
+
+![Performance Dashboard](screenshots/performance.png)
+
+### Risk and Compliance Dashboard
+
+![Risk and Compliance Dashboard](screenshots/risk%26compliance.png)
+
+### AI Agents Dashboard
+
+![AI Agents Dashboard](screenshots/agents.png)
+
+Additional screenshots:
+
+- [Clients Dashboard](screenshots/clients.png)
+- [Client Portfolios](screenshots/client-portfolios.png)
+- [Portfolio Dashboard](screenshots/portfolios.png)
+- [Settings](screenshots/settings.png)
 
 ---
 
-## 10. Security and Reliability Considerations
+## 12. Security and Reliability Considerations
 
 The implementation prioritizes financial-state correctness and controlled execution.
 
@@ -315,7 +437,7 @@ The ledger is treated as the authoritative boundary for financial balance and ho
 
 ---
 
-## 11. Known Limitations and Scope
+## 13. Known Limitations and Scope
 
 This project is an engineering prototype developed for the Yubi Engineering Campus Challenge.
 
@@ -331,7 +453,7 @@ The project should be understood as a safety-focused portfolio-management and ex
 
 ---
 
-## 12. Submission Summary
+## 14. Submission Summary
 
 The project demonstrates a portfolio-management system built around the principle that:
 
@@ -343,7 +465,7 @@ The implementation combines a safety-gated Python backend, deterministic portfol
 
 ---
 
-## 13. License and Usage
+## 15. License and Usage
 
 This repository was developed as part of the Yubi Engineering Campus Challenge.
 
