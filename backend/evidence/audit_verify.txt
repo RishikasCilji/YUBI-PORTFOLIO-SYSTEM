@@ -1,0 +1,1 @@
+{"chain_valid": true, "entries": 3013, "detail": "f3ad72f04e6ebc76d8c5ec47149806215642ba9639818cfaf8dc2a110a32d1c3"}

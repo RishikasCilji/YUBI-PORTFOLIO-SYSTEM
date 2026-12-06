@@ -1,0 +1,32 @@
+{
+  "python": "3.11.9",
+  "machine": "AMD64",
+  "cpu_count": 16,
+  "gate_latency_ms": {
+    "p50": 0.533,
+    "p99": 1.366,
+    "n": 717
+  },
+  "base_run_seconds": 18.56,
+  "scale_500": {
+    "seconds": 170.2,
+    "compliance": {
+      "account_days_audited": 252000,
+      "eod_hard_breaches": 0,
+      "breaches_by_rule": {},
+      "max_days_to_cure": 0,
+      "unsuitable_trades_executed": 0,
+      "cash_never_negative": true,
+      "no_negative_units": true
+    },
+    "gate": {
+      "baskets": 22223,
+      "approved": 22223,
+      "rejected": 0,
+      "escalated_to_human": 0,
+      "forced_sells": 15765,
+      "withdrawal_shortfalls": 0
+    },
+    "accounts_within_dd_limit": 500
+  }
+}

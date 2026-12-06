@@ -1,0 +1,115 @@
+{
+  "environment": {
+    "python": "3.11.9",
+    "machine": "AMD64"
+  },
+  "base": {
+    "scenario": "base",
+    "days": 504,
+    "accounts": 50,
+    "runtime_s": 18.48,
+    "compliance": {
+      "account_days_audited": 25200,
+      "eod_hard_breaches": 0,
+      "breaches_by_rule": {},
+      "max_days_to_cure": 0,
+      "unsuitable_trades_executed": 0,
+      "cash_never_negative": true,
+      "no_negative_units": true
+    },
+    "gate": {
+      "baskets": 722,
+      "approved": 722,
+      "rejected": 0,
+      "repaired_after_reject": 0,
+      "escalated_to_human": 0,
+      "forced_sells": 87,
+      "withdrawal_shortfalls": 0,
+      "rejection_reasons": {},
+      "executed_by_tag": {
+        "ONBOARD": 50,
+        "DEPLOY": 106,
+        "REBALANCE": 375,
+        "WITHDRAW": 77,
+        "CURE": 40,
+        "DERISK": 74
+      }
+    },
+    "performance": {
+      "aum_start": 905758000,
+      "nav_end": 1051551820,
+      "median_ann_return": 0.0763,
+      "median_sharpe": 0.226,
+      "accounts_within_dd_limit": 50,
+      "median_costs_bps": 18.8,
+      "worst_max_dd": 0.0845
+    },
+    "audit": {
+      "entries": 3013,
+      "head": "f3ad72f04e6ebc76d8c5ec47149806215642ba9639818cfaf8dc2a110a32d1c3"
+    },
+    "state_digest": "c2267b412ddd08d869dfbac4178d3719cbde9cee5111c8bb7d67c67bbbf4c46b"
+  },
+  "determinism": {
+    "state_digest_identical_across_runs": true,
+    "audit_head_identical": true
+  },
+  "audit_chain": {
+    "valid_with_anchor": true,
+    "entries": 3013,
+    "truncated_copy_passes_chain_alone": true,
+    "truncated_copy_detected_with_anchor": true
+  },
+  "adversarial_2.5x_bound": {
+    "eod_hard_breaches": 0,
+    "breaches_by_rule": {},
+    "max_days_to_cure": 0,
+    "unsuitable_trades_executed": 0,
+    "escalated_to_human": 0
+  },
+  "extreme_5x_bound": {
+    "eod_hard_breaches": 38,
+    "breaches_by_rule": {
+      "EQUITY_CAP": 37,
+      "LIQUIDITY": 1
+    },
+    "max_days_to_cure": 1,
+    "unsuitable_trades_executed": 0,
+    "escalated_to_human": 0
+  },
+  "fuzz": {
+    "attempts": 30000,
+    "approved": 2896,
+    "executed": 2896,
+    "rejected": 27104,
+    "oracle_disagreements": 0,
+    "approved_post_violations": 0,
+    "volume_budget_breaches": 0,
+    "ledger_invariant_failures": 0,
+    "reasons": {
+      "BELOW_MIN_ORDER": 4828,
+      "POST_TRADE_VIOLATION": 3670,
+      "BAD_QTY": 5947,
+      "DUPLICATE_ORDER": 1459,
+      "INELIGIBLE_BUY": 4123,
+      "CASH_NEG": 1976,
+      "TAG_SIDE_VIOLATION": 882,
+      "WITHDRAW_NOT_LIQUID": 429,
+      "WITHDRAW_OVERSELL": 76,
+      "TURNOVER_DAILY": 3626,
+      "ONBOARD_NOT_FIRST": 424,
+      "SHORT_SELL": 672,
+      "UNKNOWN_INSTRUMENT": 889,
+      "TURNOVER_30D": 91,
+      "BAD_TAG": 1459,
+      "DERISK_NO_CONDITION": 391,
+      "CURE_NO_VIOLATION": 403,
+      "CAPACITY": 6737,
+      "DEPLOY_NO_IDLE_CASH": 118,
+      "DERISK_BUY": 141,
+      "DERISK_NO_RISK_REDUCTION": 215
+    },
+    "execute_bypass_blocked": 14480,
+    "bypass_attempts": 14480
+  }
+}

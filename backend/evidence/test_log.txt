@@ -1,0 +1,73 @@
+test_end_to_end_failed_then_successful_derisk (test_architecture.DeriskStateTests.test_end_to_end_failed_then_successful_derisk) ... ok
+test_pending_flag_survives_failure_and_partial_clears_only_on_full (test_architecture.DeriskStateTests.test_pending_flag_survives_failure_and_partial_clears_only_on_full) ... ok
+test_statuses (test_architecture.DeriskStateTests.test_statuses) ... ok
+test_agent_inputs_are_immutable (test_architecture.ImmutableInputsTests.test_agent_inputs_are_immutable) ... ok
+test_agents_are_pure (test_architecture.ImmutableInputsTests.test_agents_are_pure) ... ok
+test_snapshot_exposes_no_closing_prices (test_architecture.ImmutableInputsTests.test_snapshot_exposes_no_closing_prices) ... ok
+test_commit_trade_rejects_invariant_violations (test_architecture.LedgerOnlyWritesTests.test_commit_trade_rejects_invariant_violations) ... ok
+test_flow_posting_is_idempotent_atomic_and_validated (test_architecture.LedgerOnlyWritesTests.test_flow_posting_is_idempotent_atomic_and_validated) ... ok
+test_no_module_except_ledger_writes_balances (test_architecture.LedgerOnlyWritesTests.test_no_module_except_ledger_writes_balances)
+Static architecture invariant: cash / holdings / costs are assigned only inside ledger.py. ... ok
+test_failed_liquidation_pays_partial_and_stays_consistent (test_architecture.WithdrawalTests.test_failed_liquidation_pays_partial_and_stays_consistent) ... ok
+test_insufficient_liquidity_pays_only_what_exists_and_never_overdraws (test_architecture.WithdrawalTests.test_insufficient_liquidity_pays_only_what_exists_and_never_overdraws) ... ok
+test_replayed_flow_id_cannot_double_post (test_architecture.WithdrawalTests.test_replayed_flow_id_cannot_double_post) ... ok
+test_withdrawal_funded_by_selling_liquid_fund (test_architecture.WithdrawalTests.test_withdrawal_funded_by_selling_liquid_fund) ... ok
+test_cli_refuses_to_verify_without_an_anchor (test_gate_audit.AuditTests.test_cli_refuses_to_verify_without_an_anchor) ... ok
+test_edit_deletion_reordering_truncation_rewrite_all_detected (test_gate_audit.AuditTests.test_edit_deletion_reordering_truncation_rewrite_all_detected) ... ok
+test_head_and_entry_count_anchors_detect_truncation_directly (test_gate_audit.AuditTests.test_head_and_entry_count_anchors_detect_truncation_directly) ... ok
+test_intact_log_verifies_against_manifest (test_gate_audit.AuditTests.test_intact_log_verifies_against_manifest) ... ok
+test_streaming_append_matches_in_memory_log (test_gate_audit.AuditTests.test_streaming_append_matches_in_memory_log) ... ok
+test_concurrent_execution_of_one_decision_happens_exactly_once (test_gate_audit.AuthorizationRegressionTests.test_concurrent_execution_of_one_decision_happens_exactly_once) ... ok
+test_concurrent_flow_between_validation_and_ledger_commit (test_gate_audit.AuthorizationRegressionTests.test_concurrent_flow_between_validation_and_ledger_commit) ... ok
+test_decision_bound_to_account (test_gate_audit.AuthorizationRegressionTests.test_decision_bound_to_account) ... ok
+test_decision_bound_to_account_state_version (test_gate_audit.AuthorizationRegressionTests.test_decision_bound_to_account_state_version) ... ok
+test_decision_bound_to_market_snapshot (test_gate_audit.AuthorizationRegressionTests.test_decision_bound_to_market_snapshot) ... ok
+test_decision_bound_to_trading_day (test_gate_audit.AuthorizationRegressionTests.test_decision_bound_to_trading_day) ... ok
+test_execution_is_atomic (test_gate_audit.AuthorizationRegressionTests.test_execution_is_atomic) ... ok
+test_hand_built_decision_never_executes (test_gate_audit.AuthorizationRegressionTests.test_hand_built_decision_never_executes) ... ok
+test_ledger_rejects_stale_version_at_commit (test_gate_audit.AuthorizationRegressionTests.test_ledger_rejects_stale_version_at_commit) ... ok
+test_tampered_replayed_and_rejected_decisions_never_execute (test_gate_audit.AuthorizationRegressionTests.test_tampered_replayed_and_rejected_decisions_never_execute) ... ok
+test_trading_day_must_increase (test_gate_audit.AuthorizationRegressionTests.test_trading_day_must_increase) ... ok
+test_venue_cannot_issue_decisions_and_agents_get_pure_data (test_gate_audit.AuthorizationRegressionTests.test_venue_cannot_issue_decisions_and_agents_get_pure_data) ... ok
+test_venue_enforces_daily_volume_budget_itself (test_gate_audit.AuthorizationRegressionTests.test_venue_enforces_daily_volume_budget_itself) ... ok
+test_cure_cannot_swap_one_violation_for_another (test_gate_audit.CureAndStressRegressionTests.test_cure_cannot_swap_one_violation_for_another) ... ok
+test_duration_is_stress_tested (test_gate_audit.CureAndStressRegressionTests.test_duration_is_stress_tested) ... ok
+test_fragile_bond_cap_is_stressed_not_just_current_value (test_gate_audit.CureAndStressRegressionTests.test_fragile_bond_cap_is_stressed_not_just_current_value) ... ok
+test_ineligible_reported_per_instrument (test_gate_audit.CureAndStressRegressionTests.test_ineligible_reported_per_instrument) ... ok
+test_capacity_and_min_order (test_gate_audit.GateTests.test_capacity_and_min_order) ... ok
+test_cure_may_reduce_but_not_worsen_existing_violation (test_gate_audit.GateTests.test_cure_may_reduce_but_not_worsen_existing_violation) ... ok
+test_ineligible_and_watchlist_buys_blocked (test_gate_audit.GateTests.test_ineligible_and_watchlist_buys_blocked) ... ok
+test_no_short_selling_and_no_negative_cash (test_gate_audit.GateTests.test_no_short_selling_and_no_negative_cash) ... ok
+test_post_trade_stress_blocks_concentration (test_gate_audit.GateTests.test_post_trade_stress_blocks_concentration) ... ok
+test_structural_rejections (test_gate_audit.GateTests.test_structural_rejections) ... ok
+test_turnover_cap_applies_to_rebalance_not_deploy (test_gate_audit.GateTests.test_turnover_cap_applies_to_rebalance_not_deploy) ... ok
+test_valid_basket_approved_and_executes_exactly (test_gate_audit.GateTests.test_valid_basket_approved_and_executes_exactly) ... ok
+test_cure (test_gate_audit.TagSemanticsTests.test_cure) ... ok
+test_deploy (test_gate_audit.TagSemanticsTests.test_deploy) ... ok
+test_derisk (test_gate_audit.TagSemanticsTests.test_derisk) ... ok
+test_onboard (test_gate_audit.TagSemanticsTests.test_onboard) ... ok
+test_withdraw (test_gate_audit.TagSemanticsTests.test_withdraw) ... ok
+test_adversarial_shocks_exceed_bound (test_market_compliance.MarketTests.test_adversarial_shocks_exceed_bound) ... ok
+test_deterministic (test_market_compliance.MarketTests.test_deterministic) ... ok
+test_events_change_ratings_and_watch_precedes (test_market_compliance.MarketTests.test_events_change_ratings_and_watch_precedes) ... ok
+test_intraday_moves_respect_provable_bound (test_market_compliance.MarketTests.test_intraday_moves_respect_provable_bound) ... ok
+test_eligibility (test_market_compliance.RuleTests.test_eligibility) ... ok
+test_ineligible_and_cash_negative_and_liquidity (test_market_compliance.RuleTests.test_ineligible_and_cash_negative_and_liquidity) ... ok
+test_non_worsening (test_market_compliance.RuleTests.test_non_worsening) ... ok
+test_planned_withdrawals_raise_liquidity_requirement (test_market_compliance.RuleTests.test_planned_withdrawals_raise_liquidity_requirement) ... ok
+test_stress_tightens_concentration (test_market_compliance.RuleTests.test_stress_tightens_concentration) ... ok
+test_gate_survives_adversarial_proposer (test_simulation.FuzzTests.test_gate_survives_adversarial_proposer) ... ok
+test_deterministic_across_runs (test_simulation.SimulationTests.test_deterministic_across_runs) ... ok
+test_drawdown_limits_observed_in_simulation (test_simulation.SimulationTests.test_drawdown_limits_observed_in_simulation) ... ok
+test_every_executed_fill_has_an_approved_decision (test_simulation.SimulationTests.test_every_executed_fill_has_an_approved_decision) ... ok
+test_ledger_replays_exactly_from_audit_log (test_simulation.SimulationTests.test_ledger_replays_exactly_from_audit_log) ... ok
+test_planned_withdrawals_always_fully_funded (test_simulation.SimulationTests.test_planned_withdrawals_always_fully_funded) ... ok
+test_rating_events_force_sales_of_newly_ineligible_bonds (test_simulation.SimulationTests.test_rating_events_force_sales_of_newly_ineligible_bonds) ... ok
+test_zero_breaches_zero_unsuitable_full_horizon (test_simulation.SimulationTests.test_zero_breaches_zero_unsuitable_full_horizon) ... ok
+test_beyond_assumption_shocks_are_detected_and_cured_fast (test_simulation.StressTests.test_beyond_assumption_shocks_are_detected_and_cured_fast) ... ok
+test_moderately_beyond_assumption_still_clean (test_simulation.StressTests.test_moderately_beyond_assumption_still_clean) ... ok
+
+----------------------------------------------------------------------
+Ran 67 tests in 83.359s
+
+OK
