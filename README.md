@@ -304,6 +304,18 @@ Backend address:
 
 `http://127.0.0.1:8000`
 
+To execute the complete backend simulation and validation demo:
+
+```powershell
+python -m pms.cli demo
+```
+
+To run the automated tests:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
 ### 8.2 Frontend Setup and Execution
 
 Open a second PowerShell terminal:
@@ -355,15 +367,26 @@ The backend includes automated regression tests, mutation testing, adversarial f
 | Metric | Result |
 |---|---:|
 | Attempts | 30,000 |
-| Approved | 2,896 |
-| Executed | 2,896 |
-| Rejected | 27,104 |
+| Approved and executed | 2,823 |
+| Rejected | 27,177 |
 | Oracle disagreements | 0 |
 | Approved post-trade violations | 0 |
 | Volume budget breaches | 0 |
 | Ledger invariant failures | 0 |
 
-These results demonstrate the tested system's behavior under the generated synthetic and adversarial inputs. They are not a guarantee of correctness for every possible production workload.
+### 9.4 Simulation and Stress Testing
+
+| Scenario | EOD hard breaches | Maximum days to cure |
+|---|---:|---:|
+| Base simulation | 0 | 0 |
+| Adversarial 2.5x | 0 | 0 |
+| Extreme 5x | 37 | 1 |
+
+The base simulation covered 50 accounts over 504 days, representing 25,200 audited account-days.
+
+The extreme 5x scenario detected 36 equity-cap breaches and 1 liquidity breach. No unsuitable trades were executed.
+
+These results demonstrate the system's behavior under the tested deterministic synthetic workloads. They do not guarantee correctness for every possible production workload.
 
 ---
 
